@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="E Learn — Responsive Online Learning Platform Capstone Project built with HTML5, CSS3, and JavaScript" />
+  <title>E learn | Online Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="2nd.css" />
+  <script src="3rd.js"> </script>
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="E Learn  Home">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span class="brand-name">E learn</span>
+      </a>
+
+      <button type="button" class="nav-toggle-btn" id="nav-toggle-btn" aria-label="Toggle primary navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#pricing" class="btn btn-outline">Log In</a>
+          <a href="#contact" class="btn btn-primary">Sign Up Free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Banner -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-pill">🚀 New 2026 Career Tracks Live</span>
+          <h1 id="hero-heading">Unlock Your Potential with Modern Online Learning</h1>
+          <p class="hero-tagline">
+            Join over 85,000+ learners mastering web engineering, data science, and UI/UX design through structured, mentor-led courses.
+          </p>
+
+          <form class="hero-search" id="hero-search-form" role="search" aria-label="Course search">
+            <label for="hero-search-input" class="sr-only">Search courses or topics</label>
+            <input
+              type="search"
+              id="hero-search-input"
+              name="q"
+              placeholder="What do you want to learn? (e.g., HTML5, Python, UI Design)"
+            />
+            <button type="submit" class="btn btn-primary">Find Courses</button>
+          </form>
+
+          <ul class="hero-stats" aria-label="Platform highlights">
+            <li><strong>240+</strong> Accredited Courses</li>
+            <li><strong>4.9/5</strong> Student Rating</li>
+            <li><strong>100%</strong> Self-Paced Access</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+         
+<div class="hero-media">
+          <img
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 420' width='600' height='420'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='420' rx='24' fill='url(%23bg)'/%3E%3Ccircle cx='515' cy='78' r='105' fill='%2360A5FA' opacity='0.28'/%3E%3Crect x='65' y='52' width='470' height='316' rx='18' fill='%23FFFFFF'/%3E%3Crect x='65' y='52' width='470' height='42' rx='18' fill='%23E2E8F0'/%3E%3Ccircle cx='92' cy='73' r='7' fill='%23EF4444'/%3E%3Ccircle cx='114' cy='73' r='7' fill='%23F59E0B'/%3E%3Ccircle cx='136' cy='73' r='7' fill='%2310B981'/%3E%3Crect x='95' y='118' width='195' height='102' rx='12' fill='%23DBEAFE'/%3E%3Crect x='114' y='138' width='95' height='12' rx='6' fill='%232563EB'/%3E%3Crect x='114' y='160' width='150' height='10' rx='5' fill='%2364748B'/%3E%3Crect x='114' y='182' width='115' height='10' rx='5' fill='%2394A3B8'/%3E%3Crect x='308' y='118' width='197' height='102' rx='12' fill='%23FEF3C7'/%3E%3Ccircle cx='348' cy='169' r='24' fill='%23F59E0B'/%3E%3Cpolygon points='343,159 359,169 343,179' fill='%23FFFFFF'/%3E%3Crect x='384' y='152' width='98' height='12' rx='6' fill='%23B45309'/%3E%3Crect x='384' y='172' width='74' height='10' rx='5' fill='%23D97706'/%3E%3Crect x='95' y='238' width='410' height='104' rx='12' fill='%23F8FAFC' stroke='%23CBD5E1' stroke-width='2'/%3E%3Crect x='116' y='260' width='175' height='14' rx='7' fill='%230F172A'/%3E%3Crect x='116' y='286' width='255' height='10' rx='5' fill='%2364748B'/%3E%3Crect x='116' y='306' width='190' height='10' rx='5' fill='%2394A3B8'/%3E%3Crect x='392' y='264' width='94' height='38' rx='19' fill='%232563EB'/%3E%3Ctext x='439' y='288' font-family='sans-serif' font-size='13' font-weight='bold' fill='%23FFFFFF' text-anchor='middle'%3E98%25 Score%3C/text%3E%3C/svg%3E"
+            alt="Interactive online learning dashboard preview showing course modules and completion score"
+            width="600"
+            height="420"
+          />
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="section categories-section" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="categories-heading">Popular Categories</h2>
+          <p>Explore industry-aligned learning tracks crafted by top practitioners</p>
+        </div>
+
+        <ul class="category-grid">
+          <li>
+            <a href="#courses" class="category-card" data-category="Development">
+              <span class="cat-icon" aria-hidden="true">💻</span>
+              <h3>Development</h3>
+              <p>48 Courses</p>
+            </a>
+          </li>
+          <li>
+            <a href="#courses" class="category-card" data-category="UI/UX Design">
+              <span class="cat-icon" aria-hidden="true">🎨</span>
+              <h3>UI/UX Design</h3>
+              <p>32 Courses</p>
+            </a>
+          </li>
+          <li>
+            <a href="#courses" class="category-card" data-category="Data Science">
+              <span class="cat-icon" aria-hidden="true">📊</span>
+              <h3>Data Science</h3>
+              <p>41 Courses</p>
+            </a>
+          </li>
+          <li>
+            <a href="#courses" class="category-card" data-category="AI & ML">
+              <span class="cat-icon" aria-hidden="true">🤖</span>
+              <h3>AI &amp; ML</h3>
+              <p>29 Courses</p>
+            </a>
+          </li>
+          <li>
+            <a href="#courses" class="category-card" data-category="Business">
+              <span class="cat-icon" aria-hidden="true">📈</span>
+              <h3>Business</h3>
+              <p>36 Courses</p>
+            </a>
+          </li>
+          <li>
+            <a href="#courses" class="category-card" data-category="Cloud DevOps">
+              <span class="cat-icon" aria-hidden="true">☁️</span>
+              <h3>Cloud DevOps</h3>
+              <p>24 Courses</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Featured Courses with Sidebar Filter -->
+    <section class="section courses-section" id="courses" aria-labelledby="courses-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 id="courses-heading">Featured Courses</h2>
+            <p>Handpicked curricula with capstone projects and verified certificates</p>
+          </div>
+          <span class="results-badge" id="results-badge">Showing 6 Top-Rated Courses</span>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filter-sidebar" aria-label="Course filters">
+            <h3>Filter Catalog</h3>
+
+            <fieldset class="filter-group">
+              <legend>Skill Level</legend>
+              <label class="check-item"><input type="checkbox" class="level-filter" value="Beginner" checked /> Beginner (120)</label>
+              <label class="check-item"><input type="checkbox" class="level-filter" value="Intermediate" checked /> Intermediate (85)</label>
+              <label class="check-item"><input type="checkbox" class="level-filter" value="Advanced" checked /> Advanced (35)</label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Duration</legend>
+              <label class="check-item"><input type="radio" name="duration" value="all" checked /> All Durations</label>
+              <label class="check-item"><input type="radio" name="duration" value="short" /> Under 10 Hours</label>
+              <label class="check-item"><input type="radio" name="duration" value="medium" /> 10 – 30 Hours</label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Features</legend>
+              <label class="check-item"><input type="checkbox" class="feature-filter" value="certificate" checked /> Verified Certificate</label>
+              <label class="check-item"><input type="checkbox" class="feature-filter" value="capstone" checked /> Capstone Project</label>
+              <label class="check-item"><input type="checkbox" class="feature-filter" value="mentor" /> Mentor Code Review</label>
+            </fieldset>
+
+            <button type="button" class="btn btn-outline btn-block" id="reset-filters-btn">Reset Filters</button>
+          </aside>
+
+          <div class="course-grid" id="course-grid">
+            <article class="course-card" data-category="Development" data-level="Beginner" data-duration="medium" data-features="certificate,capstone">
+              <img src="images/course-webdev.svg" alt="HTML5 and CSS3 code snippet preview" width="400" height="220" />
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="tag tag-blue">Development</span>
+                  <span class="rating" aria-label="Rating 4.9 out of 5">★ 4.9 (1,420)</span>
+                </div>
+                <h3>Modern Web Development Bootcamp</h3>
+                <p>Master semantic HTML5, responsive CSS Grid, Flexbox, and interactive JavaScript UI.</p>
+                <div class="course-footer">
+                  <span class="price">$49 <del>$99</del></span>
+                  <a href="#contact" class="btn btn-sm btn-primary">Enroll Now</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="UI/UX Design" data-level="Beginner" data-duration="short" data-features="certificate,capstone">
+              <img src="images/course-design.svg" alt="Geometric UI/UX color and layout shapes" width="400" height="220" />
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="tag tag-pink">UI/UX Design</span>
+                  <span class="rating" aria-label="Rating 4.8 out of 5">★ 4.8 (980)</span>
+                </div>
+                <h3>UI/UX Design &amp; Wireframing Masterclass</h3>
+                <p>Design high-converting interfaces using typography hierarchy, color theory, and Figma.</p>
+                <div class="course-footer">
+                  <span class="price">$39 <del>$79</del></span>
+                  <a href="#contact" class="btn btn-sm btn-primary">Enroll Now</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="Data Science" data-level="Intermediate" data-duration="medium" data-features="certificate,capstone,mentor">
+              <img src="images/course-data.svg" alt="Bar and line chart illustrating data analytics" width="400" height="220" />
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="tag tag-indigo">Data Science</span>
+                  <span class="rating" aria-label="Rating 4.9 out of 5">★ 4.9 (1,150)</span>
+                </div>
+                <h3>Data Analytics &amp; Visualization Foundations</h3>
+                <p>Analyze real datasets, build KPI dashboards, and communicate actionable business trends.</p>
+                <div class="course-footer">
+                  <span class="price">$59 <del>$119</del></span>
+                  <a href="#contact" class="btn btn-sm btn-primary">Enroll Now</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="AI & ML" data-level="Intermediate" data-duration="medium" data-features="certificate,capstone,mentor">
+              <img src="images/course-python.svg" alt="Python function code block for AI engineering" width="400" height="220" />
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="tag tag-green">AI &amp; ML</span>
+                  <span class="rating" aria-label="Rating 4.9 out of 5">★ 4.9 (2,110)</span>
+                </div>
+                <h3>Applied Python &amp; Machine Learning</h3>
+                <p>Build predictive models, clean structured datasets, and evaluate classifier accuracy.</p>
+                <div class="course-footer">
+                  <span class="price">$64 <del>$129</del></span>
+                  <a href="#contact" class="btn btn-sm btn-primary">Enroll Now</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="Business" data-level="Beginner" data-duration="short" data-features="certificate">
+              <img src="images/course-business.svg" alt="Ring chart displaying 142 percent return on investment" width="400" height="220" />
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="tag tag-amber">Business</span>
+                  <span class="rating" aria-label="Rating 4.7 out of 5">★ 4.7 (640)</span>
+                </div>
+                <h3>Product Management &amp; Agile Strategy</h3>
+                <p>Lead cross-functional sprints, define user stories, and ship customer-centric products.</p>
+                <div class="course-footer">
+                  <span class="price">$44 <del>$89</del></span>
+                  <a href="#contact" class="btn btn-sm btn-primary">Enroll Now</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="Cloud DevOps" data-level="Advanced" data-duration="medium" data-features="certificate,capstone,mentor">
+              <img src="images/course-cloud.svg" alt="Cloud infrastructure icon representing DevOps deployment" width="400" height="220" />
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="tag tag-purple">Cloud DevOps</span>
+                  <span class="rating" aria-label="Rating 4.8 out of 5">★ 4.8 (790)</span>
+                </div>
+                <h3>Cloud Architecture &amp; CI/CD Pipelines</h3>
+                <p>Deploy scalable web applications with automated testing, Linux containers, and GitHub.</p>
+                <div class="course-footer">
+                  <span class="price">$54 <del>$109</del></span>
+                  <a href="#contact" class="btn btn-sm btn-primary">Enroll Now</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="testimonials-heading">What Our Learners Say</h2>
+          <p>Real career outcomes from students and working professionals worldwide</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “The HTML5, CSS Grid, and JavaScript modules helped me build a responsive web app and land my first frontend internship.”
+            </blockquote>
+            <div class="author">
+              <div class="avatar" aria-hidden="true">AS</div>
+              <div>
+                <strong>Aarav Sharma</strong>
+                <span>Frontend Developer Intern</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “Clear explanations, practical capstone projects, and zero fluff. Every lesson translates directly into real-world engineering workflows.”
+            </blockquote>
+            <div class="author">
+              <div class="avatar" aria-hidden="true">PN</div>
+              <div>
+                <strong>Priya Nair</strong>
+                <span>Data Analyst, Bengaluru</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “E Learn 's UI/UX track completely transformed how I approach spacing, color contrast, and mobile-first responsive breakpoints.”
+            </blockquote>
+            <div class="author">
+              <div class="avatar" aria-hidden="true">RV</div>
+              <div>
+                <strong>Rohan Verma</strong>
+                <span>Product Designer</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="pricing-heading">Simple, Transparent Pricing</h2>
+          <p>Start learning for free or unlock unlimited access to all 240+ courses</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3>Starter</h3>
+            <p class="plan-desc">Ideal for exploring foundational topics</p>
+            <p class="plan-price">$0 <span>/ month</span></p>
+            <ul class="plan-features">
+              <li>✓ Access to 15 free introductory courses</li>
+              <li>✓ Community discussion forums</li>
+              <li>✓ Mobile &amp; desktop browser access</li>
+              <li class="muted">✕ Verified completion certificates</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block">Get Started Free</a>
+          </article>
+
+          <article class="pricing-card featured">
+            <span class="popular-ribbon">Most Popular</span>
+            <h3>Pro Learner</h3>
+            <p class="plan-desc">Full access for career-focused builders</p>
+            <p class="plan-price">$19 <span>/ month</span></p>
+            <ul class="plan-features">
+              <li>✓ Unlimited access to all 240+ courses</li>
+              <li>✓ Verified LinkedIn-ready certificates</li>
+              <li>✓ Guided capstone project templates</li>
+              <li>✓ Priority mentor Q&amp;A support</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">Start 7-Day Free Trial</a>
+          </article>
+
+          <article class="pricing-card">
+            <h3>Campus &amp; Teams</h3>
+            <p class="plan-desc">For university cohorts and organizations</p>
+            <p class="plan-price">$49 <span>/ month</span></p>
+            <ul class="plan-features">
+              <li>✓ Everything in Pro Learner (up to 10 seats)</li>
+              <li>✓ Cohort progress &amp; analytics dashboard</li>
+              <li>✓ Custom learning path assignments</li>
+              <li>✓ Dedicated onboarding specialist</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block">Request Team Demo</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiry Form -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2 id="contact-heading">Have Questions? Get Academic Counseling</h2>
+          <p>
+            Need help choosing the right career track or enrolling for your university semester? Send us an inquiry and our advisors will respond within 24 hours.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Email:</strong> admissions@ E learn.edu</li>
+            <li><strong>Phone:</strong> +91 124 489 2100</li>
+            <li><strong>Campus Desk:</strong> Mon – Sat, 9:00 AM – 6:00 PM IST</li>
+          </ul>
+        </div>
+
+        <form class="inquiry-form" id="inquiry-form" aria-label="Course enrollment and inquiry form">
+          <div class="form-group">
+            <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="full-name" name="full_name" placeholder="e.g., Parkat Sapra" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email-address">Email Address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email-address" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="track-select">Preferred Learning Track <span aria-hidden="true">*</span></label>
+            <select id="track-select" name="track" required>
+              <option value="">-- Select a Category --</option>
+              <option value="Development">Modern Web Development (HTML5, CSS3 &amp; JS)</option>
+              <option value="Data Science">Data Science &amp; Analytics</option>
+              <option value="AI & ML">Artificial Intelligence &amp; Python</option>
+              <option value="UI/UX Design">UI/UX Product Design</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message-box">Your Learning Goals <span aria-hidden="true">*</span></label>
+            <textarea
+              id="message-box"
+              name="message"
+              rows="4"
+              placeholder="Tell us about your current skill level and goals..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Submit Inquiry</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">🎓</span>
+          <span class="brand-name">E learn</span>
+        </a>
+        <p>Empowering students worldwide with accessible, project-driven digital education.</p>
+        <div class="social-links" aria-label="Social media links">
+          <a href="#top" aria-label="E Learn on GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+          </a>
+          <a href="#top" aria-label="E Learn on LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95V21h-4V9z"/>
+            </svg>
+          </a>
+          <a href="#top" aria-label="E Learn on X">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Platform</h4>
+        <ul class="footer-links">
+          <li><a href="#categories">Browse Categories</a></li>
+          <li><a href="#courses">Featured Courses</a></li>
+          <li><a href="#pricing">Pricing Plans</a></li>
+          <li><a href="#testimonials">Student Reviews</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#contact">Academic Counseling</a></li>
+          <li><a href="#contact">Help Center</a></li>
+          <li><a href="#contact">Certificate Verification</a></li>
+          <li><a href="#contact">Accessibility Statement</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#top">Privacy Policy</a></li>
+          <li><a href="#top">Terms of Service</a></li>
+          <li><a href="#top">Cookie Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 E Learn Online Learning Platform. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const navToggleBtn = document.getElementById("nav-toggle-btn");
+      const primaryNav = document.getElementById("primary-nav");
+      const searchForm = document.getElementById("hero-search-form");
+      const searchInput = document.getElementById("hero-search-input");
+      const categoryCards = document.querySelectorAll(".category-card");
+      const courseCards = Array.from(document.querySelectorAll(".course-card"));
+      const courseGrid = document.getElementById("course-grid");
+      const resultsBadge = document.getElementById("results-badge");
+      const levelCheckboxes = document.querySelectorAll(".level-filter");
+      const durationRadios = document.querySelectorAll('input[name="duration"]');
+      const featureCheckboxes = document.querySelectorAll(".feature-filter");
+      const resetFiltersBtn = document.getElementById("reset-filters-btn");
+      const inquiryForm = document.getElementById("inquiry-form");
+      const formStatus = document.getElementById("form-status");
+
+      let selectedCategory = "ALL";
+      let searchQuery = "";
+
+      // 1. Mobile Menu Toggle
+      if (navToggleBtn && primaryNav) {
+        navToggleBtn.addEventListener("click", () => {
+          const isOpen = primaryNav.classList.toggle("open");
+          navToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        primaryNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            primaryNav.classList.remove("open");
+            navToggleBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // 2. Filter Courses Based on Active Controls
+      function filterCourses() {
+        const activeLevels = Array.from(levelCheckboxes)
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.value);
+
+        const selectedDuration =
+          Array.from(durationRadios).find((radio) => radio.checked)?.value || "all";
+
+        const activeFeatures = Array.from(featureCheckboxes)
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.value);
+
+        let visibleCount = 0;
+
+        courseCards.forEach((card) => {
+          const cardCategory = card.dataset.category;
+          const cardLevel = card.dataset.level;
+          const cardDuration = card.dataset.duration;
+          const cardFeatures = (card.dataset.features || "").split(",");
+          const cardText = card.textContent.toLowerCase();
+
+          const matchesCategory =
+            selectedCategory === "ALL" || cardCategory === selectedCategory;
+          const matchesLevel =
+            activeLevels.length === 0 || activeLevels.includes(cardLevel);
+          const matchesDuration =
+            selectedDuration === "all" || cardDuration === selectedDuration;
+          const matchesFeatures = activeFeatures.every((feat) =>
+            cardFeatures.includes(feat)
+          );
+          const matchesSearch =
+            !searchQuery || cardText.includes(searchQuery.toLowerCase());
+
+          const isVisible =
+            matchesCategory &&
+            matchesLevel &&
+            matchesDuration &&
+            matchesFeatures &&
+            matchesSearch;
+
+          card.classList.toggle("hidden", !isVisible);
+          if (isVisible) visibleCount += 1;
+        });
+
+        const parts = [];
+        if (selectedCategory !== "ALL") parts.push(selectedCategory);
+        if (searchQuery) parts.push(`"${searchQuery}"`);
+        const extra = parts.length ? ` for ${parts.join(" · ")}` : "";
+        if (resultsBadge) {
+          resultsBadge.textContent = `Showing ${visibleCount} Course${visibleCount === 1 ? "" : "s"}${extra}`;
+        }
+
+        if (courseGrid) {
+          let emptyState = document.getElementById("empty-course-state");
+          if (visibleCount === 0) {
+            if (!emptyState) {
+              emptyState = document.createElement("div");
+              emptyState.id = "empty-course-state";
+              emptyState.className = "empty-state";
+              emptyState.innerHTML =
+                "<p>No courses match your current filters. Click <strong>Reset Filters</strong> to see all courses.</p>";
+              courseGrid.appendChild(emptyState);
+            }
+          } else if (emptyState) {
+            emptyState.remove();
+          }
+        }
+      }
+
+      // 3. Category Card Click
+      categoryCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const clicked = card.dataset.category;
+          if (selectedCategory === clicked) {
+            selectedCategory = "ALL";
+            card.classList.remove("active");
+          } else {
+            categoryCards.forEach((c) => c.classList.remove("active"));
+            selectedCategory = clicked;
+            card.classList.add("active");
+          }
+          filterCourses();
+        });
+      });
+
+      // 4. Search Form
+      if (searchForm && searchInput) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          searchQuery = searchInput.value.trim();
+          filterCourses();
+          document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
+        });
+
+        searchInput.addEventListener("input", () => {
+          searchQuery = searchInput.value.trim();
+          filterCourses();
+        });
+      }
+
+      // 5. Sidebar Checkboxes, Radios & Reset
+      levelCheckboxes.forEach((cb) => cb.addEventListener("change", filterCourses));
+      durationRadios.forEach((r) => r.addEventListener("change", filterCourses));
+      featureCheckboxes.forEach((cb) => cb.addEventListener("change", filterCourses));
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener("click", () => {
+          selectedCategory = "ALL";
+          searchQuery = "";
+          if (searchInput) searchInput.value = "";
+          categoryCards.forEach((c) => c.classList.remove("active"));
+
+          levelCheckboxes.forEach((cb) => (cb.checked = true));
+          durationRadios.forEach((r) => (r.checked = r.value === "all"));
+          featureCheckboxes.forEach((cb) => {
+            cb.checked = cb.value !== "mentor";
+          });
+
+          filterCourses();
+        });
+      }
+
+      // 6. Inquiry Form Submit Message
+      if (inquiryForm && formStatus) {
+        inquiryForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById("full-name")?.value.trim() || "Learner";
+          const trackEl = document.getElementById("track-select");
+          const trackText =
+            trackEl?.options[trackEl.selectedIndex]?.text || "your selected track";
+
+          formStatus.textContent = `Thank you, ${nameVal}! Your inquiry for ${trackText} has been submitted.`;
+          inquiryForm.reset();
+        });
+      }
+
+      filterCourses();
+    });
+  </script>
+</body>
