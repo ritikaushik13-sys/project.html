@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster | Interactive Knowledge & Tech Quiz</title>
+    
+    <!-- Google Fonts: Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 9s infinite',
+                        'pop': 'pop 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(25px, -35px) scale(1.08)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.94)' },
+                        },
+                        pop: {
+                            '0%': { opacity: '0', transform: 'scale(0.96) translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Utility Styles for Smooth Accordion & Transitions -->
+    <style>
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s ease-out;
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 relative overflow-x-hidden flex flex-col">
+
+    <!-- Ambient Gradient Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-28 -left-28 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-brand-500/20 dark:bg-brand-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-1/2 -right-28 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-cyan-500/20 dark:bg-cyan-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2.5s;"></div>
+        <div class="absolute -bottom-28 left-1/3 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-fuchsia-500/15 dark:bg-fuchsia-500/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 5s;"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP NAVIGATION BAR                                                    -->
+    <!-- ===================================================================== -->
+    <header class="relative z-20 w-full border-b border-slate-200/70 dark:border-slate-800/70 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <button type="button" id="home-logo-btn" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="text-left">
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white block leading-none">
+                        Quiz<span class="text-brand-500">Master</span>
+                    </span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Interactive Challenge</span>
+                </div>
+            </button>
+
+            <!-- Right Controls: High Score Pill & Theme Toggle -->
+            <div class="flex items-center gap-2.5 sm:gap-4">
+                <div class="flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Best: <span id="best-score-display">0</span> pts</span>
+                </div>
+
+                <button type="button" id="theme-toggle" aria-label="Toggle Dark/Light Mode" class="p-2.5 rounded-2xl bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <i id="icon-sun" class="fa-solid fa-sun text-amber-400 hidden w-5 h-5 flex items-center justify-center"></i>
+                    <i id="icon-moon" class="fa-solid fa-moon text-brand-600 w-5 h-5 flex items-center justify-center"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                                -->
+    <!-- ===================================================================== -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+        <div class="w-full max-w-4xl">
+
+            <!-- ============================================================= -->
+            <!-- VIEW 1: START SCREEN (LOBBY)                                  -->
+            <!-- ============================================================= -->
+            <section id="setup-screen" class="animate-pop space-y-8">
+                <!-- Hero Heading -->
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-sparkles"></i> Test Your Knowledge
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Ready to Challenge Yourself?
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        Select your topic, difficulty speed, and question count below. Use mouse clicks or keys <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-xs">1-4</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-xs">A-D</kbd> to answer fast!
+                    </p>
+                </div>
+
+                <!-- Glassmorphism Configuration Card -->
+                <div class="rounded-3xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-xl p-6 sm:p-8 space-y-8">
+                    
+                    <!-- Step 1: Category Selection -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                1. Choose a Category
+                            </label>
+                            <span id="selected-category-label" class="text-xs font-bold text-brand-600 dark:text-brand-400">HTML & CSS</span>
+                        </div>
+
+                        <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <!-- Category Cards injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Difficulty & Question Count Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Difficulty Selector (7 cols) -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <label class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    2. Select Difficulty
+                                </label>
+                                <span id="difficulty-time-hint" class="text-xs font-mono text-slate-500 dark:text-slate-400">20s per question</span>
+                            </div>
+
+                            <div id="difficulty-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                                <button type="button" data-difficulty="easy" class="diff-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                        <i class="fa-solid fa-seedling text-emerald-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 dark:text-white text-sm">Easy</div>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">30s timer</p>
+                                    </div>
+                                </button>
+
+                                <button type="button" data-difficulty="medium" class="diff-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                        <i class="fa-solid fa-fire text-amber-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 dark:text-white text-sm">Medium</div>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">20s timer</p>
+                                    </div>
+                                </button>
+
+                                <button type="button" data-difficulty="hard" class="diff-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                        <i class="fa-solid fa-skull text-rose-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 dark:text-white text-sm">Hard</div>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">12s timer</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Question Count Selector (5 cols) -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <label class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    3. Question Count
+                                </label>
+                                <span id="count-hint" class="text-xs font-mono text-slate-500 dark:text-slate-400">Quick Sprint</span>
+                            </div>
+
+                            <div id="count-grid" class="grid grid-cols-2 gap-3">
+                                <button type="button" data-count="5" class="count-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between">
+                                    <div>
+                                        <div class="font-extrabold text-slate-900 dark:text-white text-base">5 Qs</div>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Quick Round</p>
+                                    </div>
+                                    <i class="fa-solid fa-bolt text-brand-500 text-base"></i>
+                                </button>
+
+                                <button type="button" data-count="10" class="count-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between">
+                                    <div>
+                                        <div class="font-extrabold text-slate-900 dark:text-white text-base">10 Qs</div>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Full Challenge</p>
+                                    </div>
+                                    <i class="fa-solid fa-layer-group text-cyan-500 text-base"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Start Quiz Action Footer -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200/70 dark:border-slate-800/70">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            <span><i class="fa-solid fa-keyboard text-brand-500 mr-1.5"></i>Keys 1-4 / A-D Supported</span>
+                            <span><i class="fa-solid fa-fire text-amber-500 mr-1.5"></i>Streak Multiplier</span>
+                        </div>
+
+                        <button type="button" id="start-quiz-btn" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-brand-500/30 hover:shadow-brand-500/45 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+                            <span>Start Quiz</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- VIEW 2: ACTIVE QUIZ GAMEPLAY SCREEN                           -->
+            <!-- ============================================================= -->
+            <section id="quiz-screen" class="hidden animate-pop space-y-6">
+                
+                <!-- Top HUD: Progress, Streak, Score, Timer -->
+                <div class="rounded-3xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 p-4 sm:p-6 shadow-lg space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <!-- Question Counter & Category Badge -->
+                        <div class="flex items-center gap-2.5">
+                            <span id="hud-category" class="px-3 py-1 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-bold">
+                                HTML & CSS
+                            </span>
+                            <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                                Question <span id="hud-q-current" class="text-brand-500">1</span> of <span id="hud-q-total">5</span>
+                            </span>
+                        </div>
+
+                        <!-- Live Streak & Score -->
+                        <div class="flex items-center gap-2.5 sm:gap-3">
+                            <div id="streak-badge" class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-600 dark:text-orange-400 text-xs font-bold transition-transform">
+                                <i class="fa-solid fa-fire"></i>
+                                <span>Streak: <span id="hud-streak">0</span></span>
+                            </div>
+                            <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                                <i class="fa-solid fa-star"></i>
+                                <span>Score: <span id="hud-score">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overall Quiz Progress Bar -->
+                    <div class="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-brand-500 via-indigo-500 to-cyan-500 transition-all duration-500" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Main Question Card -->
+                <div id="question-card" class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-8 shadow-xl space-y-6">
+                    
+                    <!-- Question Header + Countdown Timer -->
+                    <div class="flex items-start justify-between gap-4">
+                        <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug">
+                            Loading question...
+                        </h2>
+
+                        <!-- Countdown Timer Box -->
+                        <div id="timer-box" class="shrink-0 flex flex-col items-center justify-center w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-brand-500/40 transition-colors">
+                            <span id="timer-seconds" class="text-xl font-extrabold font-mono text-slate-900 dark:text-white leading-none">20</span>
+                            <span class="text-[10px] uppercase font-bold text-slate-400 mt-1">sec</span>
+                        </div>
+                    </div>
+
+                    <!-- Timer Depletion Bar -->
+                    <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div id="timer-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-1000 linear" style="width: 100%;"></div>
+                    </div>
+
+                    <!-- Multiple Choice Options Container -->
+                    <div id="options-container" class="grid grid-cols-1 gap-3.5 pt-1">
+                        <!-- Options injected dynamically via JS -->
+                    </div>
+
+                    <!-- Instant Answer Feedback & Explanation Box -->
+                    <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all animate-pop">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white text-base mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div class="space-y-1 flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 id="feedback-title" class="font-bold text-base">Correct!</h3>
+                                    <span id="feedback-points" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg"></span>
+                                </div>
+                                <p id="feedback-explanation" class="text-sm leading-relaxed opacity-90"></p>
+                                <p id="auto-advance-note" class="hidden text-xs font-mono pt-1 opacity-75"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Controls: Quit or Next Question -->
+                    <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-4">
+                        <button type="button" id="quit-quiz-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Quit Quiz</span>
+                        </button>
+
+                        <button type="button" id="next-question-btn" class="hidden px-7 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-500/25 transition-all flex items-center gap-2.5">
+                            <span id="next-btn-label">Next Question</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- VIEW 3: RESULTS SUMMARY & ACCORDION REVIEW SCREEN             -->
+            <!-- ============================================================= -->
+            <section id="results-screen" class="hidden animate-pop space-y-8">
+                
+                <!-- Score Summary Card -->
+                <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-10 shadow-xl text-center space-y-6">
+                    
+                    <!-- Grade / Trophy Badge -->
+                    <div class="relative inline-block">
+                        <div id="result-badge-icon" class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl shadow-lg shadow-amber-500/30">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <span id="result-grade-letter" class="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold text-xs shadow-md border border-slate-200 dark:border-slate-700">
+                            Grade A+
+                        </span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span id="result-rank-pill" class="px-3.5 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider">
+                            Quiz Completed
+                        </span>
+                        <h2 id="result-headline" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                            Outstanding Performance!
+                        </h2>
+                        <p id="result-subtext" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-lg mx-auto">
+                            Here is how you performed across this challenge.
+                        </p>
+                    </div>
+
+                    <!-- 4-Stat Breakdown Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Final Score</div>
+                            <div id="stat-total-score" class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1">0</div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Accuracy</div>
+                            <div id="stat-accuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0%</div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Correct</div>
+                            <div id="stat-correct-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">0/5</div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Best Streak</div>
+                            <div id="stat-max-streak" class="text-2xl sm:text-3xl font-extrabold text-orange-500 mt-1">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3.5 pt-4">
+                        <button type="button" id="retry-same-btn" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-500/25 transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Play Again</span>
+                        </button>
+
+                        <button type="button" id="change-category-btn" class="px-7 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-layer-group text-brand-500"></i>
+                            <span>Change Category</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detailed Question-by-Question Accordion Review -->
+                <div class="rounded-3xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-8 shadow-lg space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-clipboard-check text-brand-500"></i>
+                            <span>Question-by-Question Review</span>
+                        </h3>
+                        <button type="button" id="toggle-all-accordions-btn" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">
+                            Expand / Collapse All
+                        </button>
+                    </div>
+
+                    <div id="review-list" class="space-y-3">
+                        <!-- Accordion items injected dynamically via JS -->
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* -----------------------------------------------------------------
+             * 1. QUESTION BANK DATA (4 Categories x 10 Questions each)
+             * ----------------------------------------------------------------- */
+            const CATEGORIES = [
+                {
+                    id: 'html_css',
+                    name: 'HTML & CSS',
+                    icon: 'fa-brands fa-html5',
+                    color: 'text-orange-500',
+                    bg: 'bg-orange-500/10',
+                    desc: 'Semantics, Flexbox, Grid & Box Model'
+                },
+                {
+                    id: 'javascript',
+                    name: 'JavaScript',
+                    icon: 'fa-brands fa-js',
+                    color: 'text-amber-400',
+                    bg: 'bg-amber-400/10',
+                    desc: 'ES6+, Closures, Async & DOM'
+                },
+                {
+                    id: 'python_ai',
+                    name: 'Python & AI',
+                    icon: 'fa-brands fa-python',
+                    color: 'text-sky-500',
+                    bg: 'bg-sky-500/10',
+                    desc: 'Python Syntax, Data & Neural Nets'
+                },
+                {
+                    id: 'general_knowledge',
+                    name: 'General Knowledge',
+                    icon: 'fa-solid fa-earth-americas',
+                    color: 'text-emerald-500',
+                    bg: 'bg-emerald-500/10',
+                    desc: 'World Geography, Science & History'
+                }
+            ];
+
+            const QUESTION_BANK = {
+                html_css: [
+                    {
+                        question: "Which HTML5 element is most appropriate for wrapping an independent, self-contained piece of content like a blog post?",
+                        options: ["<section>", "<article>", "<div>", "<aside>"],
+                        answer: 1,
+                        explanation: "<article> represents self-contained content that could be distributed or syndicated independently, such as a blog post or news story."
+                    },
+                    {
+                        question: "When an element has `box-sizing: border-box`, how is its declared `width` calculated?",
+                        options: [
+                            "Content width only",
+                            "Content plus margin",
+                            "Content plus padding and border",
+                            "Padding and border only"
+                        ],
+                        answer: 2,
+                        explanation: "With `border-box`, any padding and border specified on the element are included inside its declared width and height."
+                    },
+                    {
+                        question: "Which CSS selector has the highest specificity?",
+                        options: [
+                            "header nav ul li a",
+                            ".navbar .nav-item.active",
+                            "#main-header .nav-link",
+                            "a[href^='https']"
+                        ],
+                        answer: 2,
+                        explanation: "ID selectors (#main-header) carry a specificity weight of (1,0,0), outranking any combination of class, attribute, or element selectors."
+                    },
+                    {
+                        question: "In a CSS flex container with `flex-direction: column`, which property aligns items horizontally?",
+                        options: ["justify-content", "align-items", "flex-wrap", "align-content"],
+                        answer: 1,
+                        explanation: "When `flex-direction` is `column`, the main axis runs vertically and the cross axis runs horizontally—controlled by `align-items`."
+                    },
+                    {
+                        question: "What does the `defer` attribute on a `<script src='app.js' defer></script>` tag guarantee?",
+                        options: [
+                            "The script runs synchronously before HTML parsing",
+                            "The script executes after HTML document parsing finishes",
+                            "The script only runs if the user interacts with the page",
+                            "The script is cached permanently by the browser"
+                        ],
+                        answer: 1,
+                        explanation: "`defer` downloads the script in parallel during HTML parsing and executes it in order right after the DOM is fully parsed."
+                    },
+                    {
+                        question: "What does the CSS combinator `h2 + p` select?",
+                        options: [
+                            "All <p> elements inside an <h2>",
+                            "All <p> elements anywhere after an <h2>",
+                            "Only the <p> immediately following an <h2>",
+                            "The <h2> element that precedes a <p>"
+                        ],
+                        answer: 2,
+                        explanation: "The adjacent sibling combinator (`+`) matches the second element only if it immediately follows the first element at the same hierarchy level."
+                    },
+                    {
+                        question: "What does `grid-template-columns: repeat(3, minmax(0, 1fr))` create in a CSS Grid container?",
+                        options: [
+                            "Three rows of fixed 1px height",
+                            "Three equal columns that can shrink below content width",
+                            "A single column repeated three times vertically",
+                            "Three columns that overflow horizontally"
+                        ],
+                        answer: 1,
+                        explanation: "Using `minmax(0, 1fr)` prevents long unbroken content inside a grid cell from blowing out the column width beyond 1fr."
+                    },
+                    {
+                        question: "Which CSS property controls the stacking order of positioned elements along the Z-axis?",
+                        options: ["order", "z-index", "layer-index", "stack-order"],
+                        answer: 1,
+                        explanation: "`z-index` specifies the stack order of positioned elements (elements with position other than `static`)."
+                    },
+                    {
+                        question: "Which HTML attribute provides alternative text when an `<img>` fails to load or is read by screen readers?",
+                        options: ["title", "alt", "aria-label", "caption"],
+                        answer: 1,
+                        explanation: "The `alt` attribute is essential for web accessibility and displays fallback text if the image cannot be rendered."
+                    },
+                    {
+                        question: "How does `position: sticky` behave on an element?",
+                        options: [
+                            "It fixes the element permanently to the viewport regardless of scroll",
+                            "It toggles between relative and fixed positioning based on scroll offset",
+                            "It removes the element completely from document flow",
+                            "It centers the element automatically inside its parent"
+                        ],
+                        answer: 1,
+                        explanation: "`position: sticky` acts like `relative` until the element crosses a specified scroll threshold (e.g., `top: 0`), at which point it sticks like `fixed`."
+                    }
+                ],
+                javascript: [
+                    {
+                        question: "What is the output of `typeof null` in JavaScript?",
+                        options: ["'null'", "'undefined'", "'object'", "'boolean'"],
+                        answer: 2,
+                        explanation: "Due to a historical quirk in the very first implementation of JavaScript, `typeof null` evaluates to `'object'`."
+                    },
+                    {
+                        question: "Which array method creates a new array containing only elements that pass a test function?",
+                        options: ["Array.prototype.map()", "Array.prototype.filter()", "Array.prototype.reduce()", "Array.prototype.forEach()"],
+                        answer: 1,
+                        explanation: "`filter()` returns a shallow copy of a portion of an array, filtered down to just the elements that pass the provided callback test."
+                    },
+                    {
+                        question: "How do `let` and `const` differ from `var` regarding scope?",
+                        options: [
+                            "They are function-scoped while var is block-scoped",
+                            "They are block-scoped while var is function-scoped",
+                            "They cannot be used inside loops",
+                            "They are automatically attached to the window object"
+                        ],
+                        answer: 1,
+                        explanation: "`let` and `const` are scoped to the nearest enclosing `{ }` block, preventing accidental variable leaks outside loops or conditionals."
+                    },
+                    {
+                        question: "What does `Promise.all([p1, p2, p3])` do if one of the promises rejects?",
+                        options: [
+                            "It waits for the remaining promises and returns partial results",
+                            "It immediately rejects with that error",
+                            "It retries the failed promise once",
+                            "It replaces the rejected value with null"
+                        ],
+                        answer: 1,
+                        explanation: "`Promise.all()` is fail-fast: as soon as any input promise rejects, the returned promise immediately rejects with that reason."
+                    },
+                    {
+                        question: "Which operator returns the right-hand operand only when the left-hand operand is `null` or `undefined`?",
+                        options: ["Logical OR (||)", "Nullish Coalescing (??)", "Optional Chaining (?.)", "Ternary (? :)"],
+                        answer: 1,
+                        explanation: "Unlike `||`, the nullish coalescing operator (`??`) preserves falsy values like `0` or `''` and only falls back on `null` or `undefined`."
+                    },
+                    {
+                        question: "What is a closure in JavaScript?",
+                        options: [
+                            "A syntax error caused by a missing closing bracket",
+                            "A function bundled together with references to its lexical environment",
+                            "A method used to close open browser tabs",
+                            "A way to lock an object so properties cannot be added"
+                        ],
+                        answer: 1,
+                        explanation: "A closure allows an inner function to access variables from an outer function's scope even after the outer function has returned."
+                    },
+                    {
+                        question: "What does `JSON.stringify()` do?",
+                        options: [
+                            "Parses a JSON string into a JavaScript object",
+                            "Converts a JavaScript value or object into a JSON-formatted string",
+                            "Validates whether an API endpoint is online",
+                            "Deep-clones functions inside an object"
+                        ],
+                        answer: 1,
+                        explanation: "`JSON.stringify()` serializes JavaScript objects or arrays into a JSON text string, ideal for storage or network transmission."
+                    },
+                    {
+                        question: "Which method stops an event from bubbling up to parent elements in the DOM?",
+                        options: ["event.preventDefault()", "event.stopPropagation()", "event.halt()", "event.cancelBubble()"],
+                        answer: 1,
+                        explanation: "`event.stopPropagation()` prevents further propagation of the current event in the capturing and bubbling phases."
+                    },
+                    {
+                        question: "What will `[1, 2, 3].map(n => n * 2)` return?",
+                        options: ["6", "[2, 4, 6]", "[1, 2, 3]", "undefined"],
+                        answer: 1,
+                        explanation: "`map()` transforms every element in the array using the provided callback function and returns a new array of the same length."
+                    },
+                    {
+                        question: "Which keyword is used inside an `async` function to pause execution until a Promise settles?",
+                        options: ["yield", "defer", "await", "pause"],
+                        answer: 2,
+                        explanation: "`await` pauses the execution of its surrounding `async` function until the Promise resolves or rejects."
+                    }
+                ],
+                python_ai: [
+                    {
+                        question: "Which Python data structure is immutable and defined using parentheses `( )`?",
+                        options: ["List", "Dictionary", "Tuple", "Set"],
+                        answer: 2,
+                        explanation: "Tuples in Python are ordered and immutable sequences—once created, their elements cannot be modified."
+                    },
+                    {
+                        question: "What does the `len()` function return when passed a Python dictionary?",
+                        options: [
+                            "Total number of characters in all keys",
+                            "Number of key-value pairs in the dictionary",
+                            "Memory size in bytes",
+                            "Depth of nested dictionaries"
+                        ],
+                        answer: 1,
+                        explanation: "Calling `len(my_dict)` returns the total count of top-level key-value pairs stored in the dictionary."
+                    },
+                    {
+                        question: "In Machine Learning, what is 'overfitting'?",
+                        options: [
+                            "When a model performs poorly on both training and test data",
+                            "When a model memorizes training data noise and generalizes poorly to unseen data",
+                            "When a dataset has too few features to train",
+                            "When training finishes in a single epoch"
+                        ],
+                        answer: 1,
+                        explanation: "Overfitting occurs when a model learns training examples too closely—including noise—hurting its accuracy on new test data."
+                    },
+                    {
+                        question: "Which Python keyword is used to define a generator function that yields values lazily?",
+                        options: ["return", "yield", "async", "lambda"],
+                        answer: 1,
+                        explanation: "`yield` turns a Python function into a generator, producing items one at a time on demand without loading everything into memory."
+                    },
+                    {
+                        question: "What does 'LLM' stand for in modern Artificial Intelligence?",
+                        options: [
+                            "Linear Logic Machine",
+                            "Large Language Model",
+                            "Layered Learning Module",
+                            "Latent Linguistic Matrix"
+                        ],
+                        answer: 1,
+                        explanation: "LLM stands for Large Language Model—deep neural networks (like Transformer models) trained on vast text corpora to understand and generate language."
+                    },
+                    {
+                        question: "Which popular Python library is the standard foundation for N-dimensional numerical arrays?",
+                        options: ["Flask", "NumPy", "BeautifulSoup", "PyTest"],
+                        answer: 1,
+                        explanation: "NumPy provides fast, vectorized N-dimensional array objects and mathematical routines used across data science and AI."
+                    },
+                    {
+                        question: "What is the output of `[x**2 for x in range(4)]` in Python?",
+                        options: ["[1, 4, 9, 16]", "[0, 1, 4, 9]", "[0, 2, 4, 6]", "[1, 2, 3, 4]"],
+                        answer: 1,
+                        explanation: "`range(4)` generates `0, 1, 2, 3`, and squaring each (`x**2`) produces `[0, 1, 4, 9]`."
+                    },
+                    {
+                        question: "In supervised learning, what distinguishes classification from regression?",
+                        options: [
+                            "Classification predicts discrete categories; regression predicts continuous numbers",
+                            "Classification uses unlabeled data; regression uses labeled data",
+                            "Classification requires GPUs; regression runs only on CPUs",
+                            "There is no difference between them"
+                        ],
+                        answer: 0,
+                        explanation: "Classification assigns inputs to discrete classes (e.g., spam vs. not spam), whereas regression predicts continuous numerical values (e.g., house price)."
+                    },
+                    {
+                        question: "Which activation function outputs `max(0, x)` and is widely used in hidden layers of neural networks?",
+                        options: ["Sigmoid", "ReLU", "Softmax", "Tanh"],
+                        answer: 1,
+                        explanation: "ReLU (Rectified Linear Unit) returns `0` for negative inputs and `x` for positive inputs, helping prevent vanishing gradients."
+                    },
+                    {
+                        question: "How do you open a file safely in Python so it automatically closes even if an exception occurs?",
+                        options: [
+                            "f = open('data.txt')",
+                            "with open('data.txt') as f:",
+                            "try open('data.txt'):",
+                            "using file('data.txt') as f:"
+                        ],
+                        answer: 1,
+                        explanation: "The `with` statement uses a context manager that guarantees the file handle is properly closed upon exiting the block."
+                    }
+                ],
+                general_knowledge: [
+                    {
+                        question: "Which is the largest desert in the world by total surface area?",
+                        options: ["Sahara Desert", "Arabian Desert", "Antarctic Polar Desert", "Gobi Desert"],
+                        answer: 2,
+                        explanation: "Because deserts are defined by low precipitation rather than heat, Antarctica (~14 million sq km) is Earth's largest desert."
+                    },
+                    {
+                        question: "Which country is home to the ancient city of Petra, carved into rose-red sandstone cliffs?",
+                        options: ["Egypt", "Jordan", "Morocco", "Turkey"],
+                        answer: 1,
+                        explanation: "Petra is a famous archaeological site in southern Jordan, dating back to around 300 B.C. as the capital of the Nabataean Kingdom."
+                    },
+                    {
+                        question: "Who painted the famous ceiling of the Sistine Chapel in Vatican City?",
+                        options: ["Leonardo da Vinci", "Raphael", "Michelangelo", "Donatello"],
+                        answer: 2,
+                        explanation: "Michelangelo painted the iconic Sistine Chapel ceiling frescoes between 1508 and 1512."
+                    },
+                    {
+                        question: "Which river flows through the most countries in the world?",
+                        options: ["Nile River", "Amazon River", "Danube River", "Yangtze River"],
+                        answer: 2,
+                        explanation: "The Danube River flows through or borders 10 European countries—more than any other river in the world."
+                    },
+                    {
+                        question: "What is the hardest naturally occurring substance on Earth?",
+                        options: ["Quartz", "Titanium", "Diamond", "Graphene"],
+                        answer: 2,
+                        explanation: "Diamond ranks 10 on the Mohs hardness scale due to its rigid tetrahedral carbon crystal lattice."
+                    },
+                    {
+                        question: "In which year did the Apollo 11 mission first land humans on the Moon?",
+                        options: ["1965", "1969", "1971", "1974"],
+                        answer: 1,
+                        explanation: "Apollo 11 landed on the Moon on July 20, 1969, with Neil Armstrong and Buzz Aldrin becoming the first humans to walk on the lunar surface."
+                    },
+                    {
+                        question: "Which planet in our solar system has the longest rotation period (day) relative to its year?",
+                        options: ["Mercury", "Venus", "Mars", "Jupiter"],
+                        answer: 1,
+                        explanation: "Venus takes about 243 Earth days to rotate once on its axis, which is longer than the 225 Earth days it takes to orbit the Sun."
+                    },
+                    {
+                        question: "Which chemical element has the symbol 'Au' on the periodic table?",
+                        options: ["Silver", "Aluminum", "Gold", "Argon"],
+                        answer: 2,
+                        explanation: "'Au' comes from 'Aurum', the Latin word for Gold."
+                    },
+                    {
+                        question: "Which ocean is the deepest and largest on Earth?",
+                        options: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+                        answer: 2,
+                        explanation: "The Pacific Ocean covers over 30% of Earth's surface and contains the Mariana Trench, the deepest known oceanic trench."
+                    },
+                    {
+                        question: "Who is credited with inventing the World Wide Web in 1989?",
+                        options: ["Vint Cerf", "Tim Berners-Lee", "Linus Torvalds", "Alan Turing"],
+                        answer: 1,
+                        explanation: "British computer scientist Tim Berners-Lee invented the World Wide Web while working at CERN in 1989."
+                    }
+                ]
+            };
+
+            const DIFFICULTY_CONFIG = {
+                easy:   { label: 'Easy',   seconds: 30, basePoints: 100 },
+                medium: { label: 'Medium', seconds: 20, basePoints: 150 },
+                hard:   { label: 'Hard',   seconds: 12, basePoints: 200 }
+            };
+
+            /* -----------------------------------------------------------------
+             * 2. APPLICATION STATE
+             * ----------------------------------------------------------------- */
+            const state = {
+                category: 'html_css',
+                difficulty: 'medium',
+                questionCount: 5,
+                questions: [],
+                currentIndex: 0,
+                score: 0,
+                streak: 0,
+                maxStreak: 0,
+                correctCount: 0,
+                timeLeft: 20,
+                timerInterval: null,
+                autoAdvanceTimeout: null,
+                answeredCurrent: false,
+                userHistory: [],
+                bestScore: parseInt(localStorage.getItem('quizmaster-best-score') || '0', 10)
+            };
+
+            /* -----------------------------------------------------------------
+             * 3. DOM ELEMENT REFERENCES
+             * ----------------------------------------------------------------- */
+            const setupScreen = document.getElementById('setup-screen');
+            const quizScreen = document.getElementById('quiz-screen');
+            const resultsScreen = document.getElementById('results-screen');
+
+            const categoryGrid = document.getElementById('category-grid');
+            const selectedCategoryLabel = document.getElementById('selected-category-label');
+            const difficultyBtns = document.querySelectorAll('.diff-btn');
+            const difficultyTimeHint = document.getElementById('difficulty-time-hint');
+            const countBtns = document.querySelectorAll('.count-btn');
+            const countHint = document.getElementById('count-hint');
+            const bestScoreDisplay = document.getElementById('best-score-display');
+
+            // Quiz HUD & Question Elements
+            const hudCategory = document.getElementById('hud-category');
+            const hudQCurrent = document.getElementById('hud-q-current');
+            const hudQTotal = document.getElementById('hud-q-total');
+            const hudStreak = document.getElementById('hud-streak');
+            const streakBadge = document.getElementById('streak-badge');
+            const hudScore = document.getElementById('hud-score');
+            const quizProgressBar = document.getElementById('quiz-progress-bar');
+
+            const questionCard = document.getElementById('question-card');
+            const questionText = document.getElementById('question-text');
+            const timerBox = document.getElementById('timer-box');
+            const timerSeconds = document.getElementById('timer-seconds');
+            const timerBar = document.getElementById('timer-bar');
+            const optionsContainer = document.getElementById('options-container');
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+            const autoAdvanceNote = document.getElementById('auto-advance-note');
+            const nextQuestionBtn = document.getElementById('next-question-btn');
+            const nextBtnLabel = document.getElementById('next-btn-label');
+
+            /* -----------------------------------------------------------------
+             * 4. THEME TOGGLE & INITIALIZATION
+             * ----------------------------------------------------------------- */
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+
+            function syncThemeIcons() {
+                const isDark = htmlEl.classList.contains('dark');
+                iconSun.classList.toggle('hidden', !isDark);
+                iconMoon.classList.toggle('hidden', isDark);
+            }
+
+            if (localStorage.getItem('quizmaster-theme') === 'light') {
+                htmlEl.classList.remove('dark');
+            }
+            syncThemeIcons();
+            bestScoreDisplay.textContent = state.bestScore;
+
+            themeToggle.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                localStorage.setItem('quizmaster-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+                syncThemeIcons();
+            });
+
+            /* -----------------------------------------------------------------
+             * 5. SETUP SCREEN RENDERING & SELECTION HANDLERS
+             * ----------------------------------------------------------------- */
+            function renderCategories() {
+                categoryGrid.innerHTML = CATEGORIES.map(cat => {
+                    const isSelected = cat.id === state.category;
+                    return `
+                        <button type="button" data-cat="${cat.id}" class="cat-card p-4 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-3 ${
+                            isSelected
+                                ? 'border-brand-500 bg-brand-500/10 shadow-md shadow-brand-500/10'
+                                : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-brand-400/50'
+                        }">
+                            <div class="w-11 h-11 rounded-xl ${cat.bg} ${cat.color} flex items-center justify-center text-xl">
+                                <i class="${cat.icon}"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900 dark:text-white text-sm">${cat.name}</div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${cat.desc}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                document.querySelectorAll('.cat-card').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.category = btn.dataset.cat;
+                        const found = CATEGORIES.find(c => c.id === state.category);
+                        selectedCategoryLabel.textContent = found ? found.name : '';
+                        renderCategories();
+                    });
+                });
+            }
+
+            function updateDifficultyUI() {
+                difficultyBtns.forEach(btn => {
+                    const isSelected = btn.dataset.difficulty === state.difficulty;
+                    if (isSelected) {
+                        btn.classList.add('border-brand-500', 'bg-brand-500/10', 'shadow-sm');
+                        btn.classList.remove('border-slate-200/80', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/40');
+                    } else {
+                        btn.classList.remove('border-brand-500', 'bg-brand-500/10', 'shadow-sm');
+                        btn.classList.add('border-slate-200/80', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/40');
+                    }
+                });
+                difficultyTimeHint.textContent = `${DIFFICULTY_CONFIG[state.difficulty].seconds}s per question`;
+            }
+
+            function updateCountUI() {
+                countBtns.forEach(btn => {
+                    const isSelected = parseInt(btn.dataset.count, 10) === state.questionCount;
+                    if (isSelected) {
+                        btn.classList.add('border-brand-500', 'bg-brand-500/10', 'shadow-sm');
+                        btn.classList.remove('border-slate-200/80', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/40');
+                    } else {
+                        btn.classList.remove('border-brand-500', 'bg-brand-500/10', 'shadow-sm');
+                        btn.classList.add('border-slate-200/80', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/40');
+                    }
+                });
+                countHint.textContent = state.questionCount === 5 ? 'Quick Sprint' : 'Full Challenge';
+            }
+
+            difficultyBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.difficulty = btn.dataset.difficulty;
+                    updateDifficultyUI();
+                });
+            });
+
+            countBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.questionCount = parseInt(btn.dataset.count, 10);
+                    updateCountUI();
+                });
+            });
+
+            renderCategories();
+            updateDifficultyUI();
+            updateCountUI();
+
+            /* -----------------------------------------------------------------
+             * 6. SCREEN SWITCHING & QUIZ START LOGIC
+             * ----------------------------------------------------------------- */
+            function clearTimers() {
+                clearInterval(state.timerInterval);
+                clearTimeout(state.autoAdvanceTimeout);
+            }
+
+            function showScreen(screenToShow) {
+                [setupScreen, quizScreen, resultsScreen].forEach(sec => sec.classList.add('hidden'));
+                screenToShow.classList.remove('hidden');
+            }
+
+            function shuffleArray(arr) {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            function startQuiz() {
+                clearTimers();
+
+                // Shuffle full pool, slice to selected questionCount, and shuffle options
+                const rawPool = QUESTION_BANK[state.category] || QUESTION_BANK.html_css;
+                const selectedQuestions = shuffleArray(rawPool).slice(0, state.questionCount);
+
+                state.questions = selectedQuestions.map(q => {
+                    const indexedOptions = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.answer }));
+                    const shuffledOptions = shuffleArray(indexedOptions);
+                    return {
+                        question: q.question,
+                        options: shuffledOptions.map(o => o.text),
+                        answer: shuffledOptions.findIndex(o => o.isCorrect),
+                        explanation: q.explanation
+                    };
+                });
+
+                state.currentIndex = 0;
+                state.score = 0;
+                state.streak = 0;
+                state.maxStreak = 0;
+                state.correctCount = 0;
+                state.userHistory = [];
+
+                const catObj = CATEGORIES.find(c => c.id === state.category);
+                hudCategory.textContent = `${catObj.name} • ${DIFFICULTY_CONFIG[state.difficulty].label}`;
+                hudQTotal.textContent = state.questions.length;
+                hudScore.textContent = '0';
+                hudStreak.textContent = '0';
+
+                showScreen(quizScreen);
+                loadQuestion();
+            }
+
+            /* -----------------------------------------------------------------
+             * 7. QUESTION RENDERING & COUNTDOWN TIMER
+             * ----------------------------------------------------------------- */
+            function loadQuestion() {
+                clearTimers();
+                state.answeredCurrent = false;
+
+                const currentQ = state.questions[state.currentIndex];
+                const totalQ = state.questions.length;
+                const maxTime = DIFFICULTY_CONFIG[state.difficulty].seconds;
+
+                // Update HUD
+                hudQCurrent.textContent = state.currentIndex + 1;
+                const progressPct = (state.currentIndex / totalQ) * 100;
+                quizProgressBar.style.width = `${Math.max(progressPct, 5)}%`;
+
+                // Reset Feedback & Next Button
+                feedbackBox.classList.add('hidden');
+                autoAdvanceNote.classList.add('hidden');
+                nextQuestionBtn.classList.add('hidden');
+                nextBtnLabel.textContent = (state.currentIndex === totalQ - 1) ? 'See Results' : 'Next Question';
+
+                // Render Question Text
+                questionText.textContent = currentQ.question;
+
+                // Render Option Buttons
+                const letters = ['A', 'B', 'C', 'D'];
+                optionsContainer.innerHTML = currentQ.options.map((_, idx) => `
+                    <button type="button" data-idx="${idx}" class="option-btn group w-full p-4 rounded-2xl border-2 border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-brand-500 hover:bg-brand-500/5 text-left transition-all flex items-center gap-3.5 focus:outline-none">
+                        <span class="opt-letter w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 group-hover:border-brand-500 group-hover:text-brand-500 transition-colors">
+                            ${letters[idx]}
+                        </span>
+                        <span class="opt-text font-medium text-sm sm:text-base text-slate-800 dark:text-slate-100 flex-1"></span>
+                        <span class="opt-status-icon hidden text-lg shrink-0"></span>
+                    </button>
+                `).join('');
+
+                // Safely inject option text using textContent so HTML tags display literally
+                const optionBtns = optionsContainer.querySelectorAll('.option-btn');
+                optionBtns.forEach((btn, idx) => {
+                    btn.querySelector('.opt-text').textContent = currentQ.options[idx];
+                    btn.addEventListener('click', () => handleAnswerSelection(idx));
+                });
+
+                // Start Countdown Timer
+                state.timeLeft = maxTime;
+                updateTimerUI(maxTime);
+
+                state.timerInterval = setInterval(() => {
+                    state.timeLeft--;
+                    updateTimerUI(maxTime);
+
+                    if (state.timeLeft <= 0) {
+                        clearInterval(state.timerInterval);
+                        handleTimeOut();
+                    }
+                }, 1000);
+            }
+
+            function updateTimerUI(maxTime) {
+                timerSeconds.textContent = state.timeLeft;
+                const pct = (state.timeLeft / maxTime) * 100;
+                timerBar.style.width = `${pct}%`;
+
+                if (state.timeLeft <= 4) {
+                    timerBox.classList.remove('border-brand-500/40', 'border-amber-500');
+                    timerBox.classList.add('border-rose-500', 'bg-rose-500/10');
+                    timerSeconds.classList.add('text-rose-500');
+                    timerBar.className = 'h-full rounded-full bg-rose-500 transition-all duration-1000 linear';
+                } else if (state.timeLeft <= Math.ceil(maxTime * 0.45)) {
+                    timerBox.classList.remove('border-brand-500/40', 'border-rose-500', 'bg-rose-500/10');
+                    timerBox.classList.add('border-amber-500');
+                    timerSeconds.classList.remove('text-rose-500');
+                    timerBar.className = 'h-full rounded-full bg-amber-500 transition-all duration-1000 linear';
+                } else {
+                    timerBox.classList.remove('border-amber-500', 'border-rose-500', 'bg-rose-500/10');
+                    timerBox.classList.add('border-brand-500/40');
+                    timerSeconds.classList.remove('text-rose-500');
+                    timerBar.className = 'h-full rounded-full bg-emerald-500 transition-all duration-1000 linear';
+                }
+            }
+
+            /* -----------------------------------------------------------------
+             * 8. ANSWER EVALUATION, TIMEOUT & KEYBOARD SHORTCUTS
+             * ----------------------------------------------------------------- */
+            function handleAnswerSelection(selectedIndex) {
+                if (state.answeredCurrent) return;
+                state.answeredCurrent = true;
+                clearTimers();
+
+                const currentQ = state.questions[state.currentIndex];
+                const isCorrect = selectedIndex === currentQ.answer;
+                const optionBtns = optionsContainer.querySelectorAll('.option-btn');
+
+                optionBtns.forEach((btn, idx) => {
+                    btn.disabled = true;
+                    btn.classList.remove('hover:border-brand-500', 'hover:bg-brand-500/5');
+                    const statusIcon = btn.querySelector('.opt-status-icon');
+                    const letterBadge = btn.querySelector('.opt-letter');
+
+                    if (idx === currentQ.answer) {
+                        btn.classList.remove('border-slate-200/90', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+                        btn.classList.add('border-emerald-500', 'bg-emerald-500/10');
+                        letterBadge.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                        statusIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+                        statusIcon.classList.remove('hidden');
+                    } else if (idx === selectedIndex && !isCorrect) {
+                        btn.classList.remove('border-slate-200/90', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+                        btn.classList.add('border-rose-500', 'bg-rose-500/10');
+                        letterBadge.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+                        statusIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+                        statusIcon.classList.remove('hidden');
+                    } else {
+                        btn.classList.add('opacity-55');
+                    }
+                });
+
+                let earnedPoints = 0;
+                if (isCorrect) {
+                    state.correctCount++;
+                    state.streak++;
+                    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+
+                    const base = DIFFICULTY_CONFIG[state.difficulty].basePoints;
+                    const timeBonus = state.timeLeft * 5;
+                    const streakBonus = (state.streak - 1) * 25;
+                    earnedPoints = base + timeBonus + streakBonus;
+                    state.score += earnedPoints;
+
+                    streakBadge.classList.add('scale-110');
+                    setTimeout(() => streakBadge.classList.remove('scale-110'), 300);
+
+                    showFeedbackBanner(
+                        true,
+                        'Spot On! Great Answer',
+                        `+${earnedPoints} pts`,
+                        currentQ.explanation
+                    );
+                } else {
+                    state.streak = 0;
+                    questionCard.classList.add('animate-shake');
+                    setTimeout(() => questionCard.classList.remove('animate-shake'), 450);
+
+                    showFeedbackBanner(
+                        false,
+                        'Incorrect Answer',
+                        '+0 pts',
+                        currentQ.explanation
+                    );
+                }
+
+                hudScore.textContent = state.score;
+                hudStreak.textContent = state.streak;
+                quizProgressBar.style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+
+                state.userHistory.push({
+                    question: currentQ.question,
+                    options: currentQ.options,
+                    correctIndex: currentQ.answer,
+                    selectedIndex: selectedIndex,
+                    isCorrect: isCorrect,
+                    explanation: currentQ.explanation
+                });
+
+                nextQuestionBtn.classList.remove('hidden');
+            }
+
+            function handleTimeOut() {
+                if (state.answeredCurrent) return;
+                state.answeredCurrent = true;
+                state.streak = 0;
+
+                const currentQ = state.questions[state.currentIndex];
+                const optionBtns = optionsContainer.querySelectorAll('.option-btn');
+
+                optionBtns.forEach((btn, idx) => {
+                    btn.disabled = true;
+                    const statusIcon = btn.querySelector('.opt-status-icon');
+                    const letterBadge = btn.querySelector('.opt-letter');
+
+                    if (idx === currentQ.answer) {
+                        btn.classList.remove('border-slate-200/90', 'dark:border-slate-800');
+                        btn.classList.add('border-emerald-500', 'bg-emerald-500/10');
+                        letterBadge.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                        statusIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+                        statusIcon.classList.remove('hidden');
+                    } else {
+                        btn.classList.add('opacity-55');
+                    }
+                });
+
+                hudStreak.textContent = '0';
+                quizProgressBar.style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+
+                showFeedbackBanner(
+                    false,
+                    "Time's Up!",
+                    '+0 pts',
+                    currentQ.explanation
+                );
+
+                state.userHistory.push({
+                    question: currentQ.question,
+                    options: currentQ.options,
+                    correctIndex: currentQ.answer,
+                    selectedIndex: -1,
+                    isCorrect: false,
+                    explanation: currentQ.explanation
+                });
+
+                nextQuestionBtn.classList.remove('hidden');
+
+                // Auto-advance after 2.2 seconds on timeout so gameplay keeps flowing smoothly
+                autoAdvanceNote.textContent = 'Auto-advancing to next step...';
+                autoAdvanceNote.classList.remove('hidden');
+                state.autoAdvanceTimeout = setTimeout(() => {
+                    advanceQuizStep();
+                }, 2200);
+            }
+
+            function showFeedbackBanner(isSuccess, title, pointsText, explanation) {
+                feedbackBox.classList.remove(
+                    'hidden',
+                    'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-900', 'dark:text-emerald-200',
+                    'bg-rose-500/10', 'border-rose-500/30', 'text-rose-900', 'dark:text-rose-200'
+                );
+
+                if (isSuccess) {
+                    feedbackBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-900', 'dark:text-emerald-200');
+                    feedbackIcon.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white text-base mt-0.5 bg-emerald-500';
+                    feedbackIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    feedbackPoints.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-700 dark:text-emerald-300';
+                } else {
+                    feedbackBox.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-900', 'dark:text-rose-200');
+                    feedbackIcon.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white text-base mt-0.5 bg-rose-500';
+                    feedbackIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    feedbackPoints.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-700 dark:text-rose-300';
+                }
+
+                feedbackTitle.textContent = title;
+                feedbackPoints.textContent = pointsText;
+                feedbackExplanation.textContent = explanation;
+            }
+
+            function advanceQuizStep() {
+                clearTimers();
+                if (state.currentIndex < state.questions.length - 1) {
+                    state.currentIndex++;
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            // Keyboard Shortcuts (1-4 or A-D to pick option, Enter/Space to advance)
+            document.addEventListener('keydown', (e) => {
+                if (quizScreen.classList.contains('hidden')) return;
+
+                const key = e.key.toLowerCase();
+                if (!state.answeredCurrent) {
+                    const keyMap = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+                    if (key in keyMap) {
+                        e.preventDefault();
+                        handleAnswerSelection(keyMap[key]);
+                    }
+                } else if (key === 'enter' || key === ' ') {
+                    e.preventDefault();
+                    advanceQuizStep();
+                }
+            });
+
+            /* -----------------------------------------------------------------
+             * 9. RESULTS SUMMARY & ACCORDION REVIEW RENDERING
+             * ----------------------------------------------------------------- */
+            nextQuestionBtn.addEventListener('click', advanceQuizStep);
+
+            function finishQuiz() {
+                clearTimers();
+
+                if (state.score > state.bestScore) {
+                    state.bestScore = state.score;
+                    localStorage.setItem('quizmaster-best-score', String(state.bestScore));
+                    bestScoreDisplay.textContent = state.bestScore;
+                }
+
+                const totalQ = state.questions.length;
+                const accuracy = Math.round((state.correctCount / totalQ) * 100);
+
+                const resultHeadline = document.getElementById('result-headline');
+                const resultSubtext = document.getElementById('result-subtext');
+                const resultBadgeIcon = document.getElementById('result-badge-icon');
+                const resultGradeLetter = document.getElementById('result-grade-letter');
+
+                if (accuracy >= 90) {
+                    resultGradeLetter.textContent = 'Grade S';
+                    resultHeadline.textContent = 'Legendary Mastery!';
+                    resultSubtext.textContent = 'Flawless speed and precision. You completely dominated this quiz!';
+                    resultBadgeIcon.className = 'w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl shadow-lg shadow-amber-500/30';
+                    resultBadgeIcon.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                } else if (accuracy >= 70) {
+                    resultGradeLetter.textContent = 'Grade A';
+                    resultHeadline.textContent = 'Outstanding Performance!';
+                    resultSubtext.textContent = 'Great job! You have a strong grasp of the concepts.';
+                    resultBadgeIcon.className = 'w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-4xl shadow-lg shadow-emerald-500/30';
+                    resultBadgeIcon.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                } else if (accuracy >= 50) {
+                    resultGradeLetter.textContent = 'Grade B';
+                    resultHeadline.textContent = 'Solid Effort!';
+                    resultSubtext.textContent = 'Good foundation! Expand the review cards below to sharpen any missed topics.';
+                    resultBadgeIcon.className = 'w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-brand-500 to-cyan-500 text-white flex items-center justify-center text-4xl shadow-lg shadow-brand-500/30';
+                    resultBadgeIcon.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                } else {
+                    resultGradeLetter.textContent = 'Grade C';
+                    resultHeadline.textContent = 'Keep Practicing!';
+                    resultSubtext.textContent = 'Every attempt builds mastery. Check the explanations below and try again.';
+                    resultBadgeIcon.className = 'w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-slate-600 to-slate-800 text-white flex items-center justify-center text-4xl shadow-lg';
+                    resultBadgeIcon.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                }
+
+                document.getElementById('stat-total-score').textContent = state.score;
+                document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+                document.getElementById('stat-correct-count').textContent = `${state.correctCount}/${totalQ}`;
+                document.getElementById('stat-max-streak').textContent = state.maxStreak;
+
+                // Render Interactive Question-by-Question Accordion List
+                const reviewList = document.getElementById('review-list');
+                reviewList.innerHTML = '';
+
+                state.userHistory.forEach((item, index) => {
+                    const wrapper = document.createElement('div');
+                    // Auto-open incorrect items so the user immediately sees why they missed them
+                    wrapper.className = `accordion-item rounded-2xl border transition-colors ${
+                        item.isCorrect
+                            ? 'bg-emerald-500/5 border-emerald-500/25'
+                            : 'bg-rose-500/5 border-rose-500/25 open'
+                    }`;
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.className = 'w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 focus:outline-none';
+
+                    const leftInfo = document.createElement('div');
+                    leftInfo.className = 'flex items-center gap-3 min-w-0';
+
+                    const statusIcon = document.createElement('span');
+                    statusIcon.className = `w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs text-white ${
+                        item.isCorrect ? 'bg-emerald-500' : 'bg-rose-500'
+                    }`;
+                    statusIcon.innerHTML = item.isCorrect ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-xmark"></i>';
+
+                    const qTitle = document.createElement('span');
+                    qTitle.className = 'font-bold text-slate-900 dark:text-white text-sm sm:text-base truncate';
+                    qTitle.textContent = `${index + 1}. ${item.question}`;
+
+                    leftInfo.appendChild(statusIcon);
+                    leftInfo.appendChild(qTitle);
+
+                    const rightInfo = document.createElement('div');
+                    rightInfo.className = 'flex items-center gap-2.5 shrink-0';
+
+                    const badge = document.createElement('span');
+                    badge.className = `hidden sm:inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold ${
+                        item.isCorrect
+                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                            : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                    }`;
+                    badge.textContent = item.isCorrect ? 'Correct' : (item.selectedIndex === -1 ? 'Timed Out' : 'Incorrect');
+
+                    const chevron = document.createElement('i');
+                    chevron.className = 'fa-solid fa-chevron-down text-xs text-slate-400 accordion-chevron transition-transform duration-200';
+
+                    rightInfo.appendChild(badge);
+                    rightInfo.appendChild(chevron);
+
+                    toggleBtn.appendChild(leftInfo);
+                    toggleBtn.appendChild(rightInfo);
+
+                    // Collapsible Content
+                    const contentOuter = document.createElement('div');
+                    contentOuter.className = 'accordion-content';
+
+                    const contentInner = document.createElement('div');
+                    contentInner.className = 'accordion-inner';
+
+                    const bodyPad = document.createElement('div');
+                    bodyPad.className = 'px-4 sm:px-5 pb-4 sm:pb-5 pt-1 border-t border-slate-200/50 dark:border-slate-800/50 space-y-2 text-xs sm:text-sm';
+
+                    const fullQuestionP = document.createElement('p');
+                    fullQuestionP.className = 'font-semibold text-slate-800 dark:text-slate-200';
+                    fullQuestionP.textContent = item.question;
+                    bodyPad.appendChild(fullQuestionP);
+
+                    const yourAnsP = document.createElement('p');
+                    yourAnsP.className = item.isCorrect ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'text-rose-600 dark:text-rose-400 font-medium';
+                    yourAnsP.textContent = `Your answer: ${item.selectedIndex === -1 ? 'No answer (Time expired)' : item.options[item.selectedIndex]}`;
+                    bodyPad.appendChild(yourAnsP);
+
+                    if (!item.isCorrect) {
+                        const correctAnsP = document.createElement('p');
+                        correctAnsP.className = 'text-emerald-600 dark:text-emerald-400 font-semibold';
+                        correctAnsP.textContent = `Correct answer: ${item.options[item.correctIndex]}`;
+                        bodyPad.appendChild(correctAnsP);
+                    }
+
+                    const expP = document.createElement('p');
+                    expP.className = 'text-xs text-slate-600 dark:text-slate-400 pt-1 leading-relaxed';
+                    expP.textContent = item.explanation;
+                    bodyPad.appendChild(expP);
+
+                    contentInner.appendChild(bodyPad);
+                    contentOuter.appendChild(contentInner);
+
+                    toggleBtn.addEventListener('click', () => {
+                        wrapper.classList.toggle('open');
+                    });
+
+                    wrapper.appendChild(toggleBtn);
+                    wrapper.appendChild(contentOuter);
+                    reviewList.appendChild(wrapper);
+                });
+
+                showScreen(resultsScreen);
+            }
+
+            // Expand / Collapse All Review Accordions
+            document.getElementById('toggle-all-accordions-btn').addEventListener('click', () => {
+                const items = document.querySelectorAll('#review-list .accordion-item');
+                const anyClosed = Array.from(items).some(el => !el.classList.contains('open'));
+                items.forEach(el => {
+                    if (anyClosed) el.classList.add('open');
+                    else el.classList.remove('open');
+                });
+            });
+
+            /* -----------------------------------------------------------------
+             * 10. BUTTON EVENT LISTENERS
+             * ----------------------------------------------------------------- */
+            document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+            document.getElementById('retry-same-btn').addEventListener('click', startQuiz);
+
+            document.getElementById('change-category-btn').addEventListener('click', () => {
+                clearTimers();
+                showScreen(setupScreen);
+            });
+
+            document.getElementById('quit-quiz-btn').addEventListener('click', () => {
+                clearTimers();
+                showScreen(setupScreen);
+            });
+
+            document.getElementById('home-logo-btn').addEventListener('click', () => {
+                clearTimers();
+                showScreen(setupScreen);
+            });
+        });
+    </script>
+</body>
+</html>
